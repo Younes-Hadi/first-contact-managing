@@ -1,0 +1,11 @@
+export {default as AddContact} from './contacts/AddContact';
+export {default as EditContact} from './contacts/EditContact';
+export {default as Contacts} from './contacts/Contacts';
+export {default as SearchBar} from './contacts/SearchBar';
+export {default as ViewContact} from './contacts/ViewContact';
+export {default as Contact} from './contacts/contact/Contact';
+export {default as Dropdown} from './contacts/Navbar-items/Dropdown';
+export {default as Home} from './contacts/Navbar-items/Home';
+export {default as Addnew} from './contacts/Navbar-items/dropdown/Addnew';
+export {default as Navbar} from './Navbar';
+export {default as Spinner} from './Spinner';
