@@ -1,8 +1,12 @@
 import Contact from "./contact/Contact";
 import Spinner from '../Spinner';
 import { Link } from "react-router";
+import { useContext } from "react";
+import { ContactContext } from "../../context/contactContext";
 
-const Contacts = ({ contacts, loading, confirmDelete }) => {
+const Contacts = () => {
+    const {filteredContact , loading , deleteContact}=useContext(ContactContext)
+
     return (
         <>
             <section className="container ">
@@ -21,8 +25,8 @@ const Contacts = ({ contacts, loading, confirmDelete }) => {
                     <section className="container">
                         <div className="row">
                             {
-                                contacts.length > 0 ? contacts.map((c) => (
-                                    <Contact key={c.id} contact={c} confirmDelete={() => confirmDelete(c.id, c.Fullname)}
+                                filteredContact.length > 0 ? filteredContact.map((c) => (
+                                    <Contact key={c.id} contact={c} deleteContact={() => deleteContact(c.id, c.Fullname)}
                                         contacts={c}
                                     />
                                 )) :

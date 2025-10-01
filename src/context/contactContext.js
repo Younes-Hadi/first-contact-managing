@@ -1,12 +1,18 @@
 import { createContext } from "react";
-import { getContact } from "../services/contactService";
+import { createContact, deleteContact, getContact, updateContact } from "../services/contactService";
 
-export const ContactContext=  createContext({
-    loading: false, 
-    setLoading: () =>{},
+export const ContactContext = createContext({
+    loading: false,
+    setLoading: () => { },
     getContact: {},
-    setContact: () => {},
-    contact: [],
+    setContact: () => { },
+    newContact: [],
     filteredContact: [],
-    contactQuery
-})
+    contactQuery: {},
+    groups: [],
+    onContactChange: () => { },
+    deleteContact: () => { },
+    updateContact: () => { },
+    createContact: () => { },
+    contactSearch: () => { },
+});

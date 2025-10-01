@@ -1,7 +1,11 @@
 import Spinner from "../Spinner";
 import { Link } from "react-router";
+import { useContext } from "react";
+import { ContactContext } from "../../context/contactContext";
 
-const AddContact = ({loading , contact , setContactInfo , groups , createContactForm}) => {
+const AddContact = () => {
+  const {loading , newContact , onContactChange , groups , createContact}=useContext(ContactContext)
+
     return (
         <>
             {loading ? <Spinner/> : 
@@ -32,13 +36,13 @@ const AddContact = ({loading , contact , setContactInfo , groups , createContact
                 <hr style={{ backgroundColor: "green" }} />
               <div className="row mt-5">
                 <div className="col-md-4">
-                  <form on onSubmit={createContactForm}>
+                  <form on onSubmit={createContact}>
                     <div className="mb-2 ">
                       <input
                         name="Fullname"
                         type="text"
-                        value={contact.fullname}
-                        onChange={setContactInfo}
+                        value={newContact.fullname}
+                        onChange={onContactChange}
                         className="form-control"
                         placeholder="Fullname"
                         required={true}
@@ -48,8 +52,8 @@ const AddContact = ({loading , contact , setContactInfo , groups , createContact
                       <input
                         name="Photo"
                         type="text"
-                        value={contact.Photo}
-                        onChange={setContactInfo}
+                        value={newContact.Photo}
+                        onChange={onContactChange}
                         className="form-control"
                         placeholder="Image adress"
                       />
@@ -58,8 +62,8 @@ const AddContact = ({loading , contact , setContactInfo , groups , createContact
                       <input
                         name="mobile"
                         type="number"
-                        value={contact.mobile}
-                        onChange={setContactInfo}
+                        value={newContact.mobile}
+                        onChange={onContactChange}
                         className="form-control"
                         placeholder="Phone number"
                       />
@@ -68,8 +72,8 @@ const AddContact = ({loading , contact , setContactInfo , groups , createContact
                       <input
                         type="email"
                         name="email"
-                        value={contact.email}
-                        onChange={setContactInfo}
+                        value={newContact.email}
+                        onChange={onContactChange}
                         className="form-control"
                         placeholder="Email adress"
                       />
@@ -78,8 +82,8 @@ const AddContact = ({loading , contact , setContactInfo , groups , createContact
                       <input
                         type="text"
                         name="job"
-                        value={contact.job}
-                        onChange={setContactInfo}
+                        value={newContact.job}
+                        onChange={onContactChange}
                         className="form-control"
                         required={true}
                         placeholder="Job"
@@ -88,8 +92,8 @@ const AddContact = ({loading , contact , setContactInfo , groups , createContact
                     <div className="mb-2">
                       <select
                         name="group"
-                        value={contact.group}
-                        onChange={setContactInfo}
+                        value={newContact.group}
+                        onChange={onContactChange}
                         required={true}
                         className="form-control"
                       >
