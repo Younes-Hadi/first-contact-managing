@@ -1,42 +1,44 @@
-import { useState, useEffect } from "react";
-
+import { useState, useEffect , useContext} from "react";
 import { Link, useParams } from "react-router-dom";
-
-import { getContact, getGroup } from "../../services/contactService";
-import  Spinner  from "../Spinner";
+import { getContact , getGroup } from "../../services/contactService";
+import Spinner from "../Spinner";
+import { ContactContext } from "../../context/contactContext";
 
 const ViewContact = () => {
+  const pageReload=()=>{
+    window.location.reload();
+  }
   const { contactId } = useParams();
-
+  const {loading , setLoading}=useContext(ContactContext)
   const [state, setState] = useState({
-    loading: false,
     contact: {},
     groups: {},
   });
 
+
   useEffect(() => {
     const fetchData = async () => {
       try {
-        setState({ ...state, loading: true });
+        setState({ ...state});
+        setLoading(true);
         const { data: contactData } = await getContact(contactId);
         const { data: groupData } = await getGroup(contactData.group);
 
+
+        setLoading(prevLoading => !prevLoading);
         setState({
           ...state,
-          loading: false,
           contact: contactData,
           groups: groupData,
         });
       } catch (err) {
         alert("Loading contact info failed");
-        setState({ ...state, loading: false });
+        setLoading(false);
       }
     };
-
     fetchData();
   }, []);
 
-  const { loading, contact, groups } = state;
 
   return (
     <>
@@ -56,7 +58,7 @@ const ViewContact = () => {
         <Spinner />
       ) : (
         <>
-          {Object.keys(contact).length > 0 && (
+          {Object.keys(state.contact).length > 0 && (
             <section className="view-contact mt-e">
               <div
                 className="container p-2"
@@ -65,7 +67,7 @@ const ViewContact = () => {
                 <div className="row align-items-center">
                   <div className="col-md-3">
                     <img
-                      src={contact.Photo}
+                      src={state.contact.Photo}
                       alt=""
                       className="img-fluid rounded"
                       style={{ border: `1px solid ${"green"}` }}
@@ -75,20 +77,20 @@ const ViewContact = () => {
                     <ul className="list-group">
                       <li className="list-group-item list-group-item-dark">
                         Fullname:{" "}
-                        <span className="fw-bold">{contact.Fullname}</span>
+                        <span className="fw-bold">{state.contact.Fullname}</span>
                       </li>
                       <li className="list-group-item list-group-item-dark">
                         Phone number:{" "}
-                        <span className="fw-bold">{contact.mobile}</span>
+                        <span className="fw-bold">{state.contact.mobile}</span>
                       </li>
                       <li className="list-group-item list-group-item-dark">
-                        Email : <span className="fw-bold">{contact.email}</span>
+                        Email : <span className="fw-bold">{state.contact.email}</span>
                       </li>
                       <li className="list-group-item list-group-item-dark">
-                        Job : <span className="fw-bold">{contact.job}</span>
+                        Job : <span className="fw-bold">{state.contact.job}</span>
                       </li>
                       <li className="list-group-item list-group-item-dark">
-                        Group : <span className="fw-bold">{groups.name}</span>
+                        Group : <span className="fw-bold">{state.groups.name}</span>
                       </li>
                     </ul>
                   </div>

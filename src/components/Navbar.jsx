@@ -2,9 +2,10 @@ import Home from "./contacts/Navbar-items/Home";
 import SearchBar from "./contacts/SearchBar";
 import Dropdown from "./contacts/Navbar-items/Dropdown";
 import { useLocation } from "react-router";
-
- const Navbar =({query, search})=>{
+ const Navbar =()=>{
   const location=useLocation();
+  
+
     return(
         <div>
     <nav className="navbar navbar-expand-lg bg-body-tertiary shadow mb-3" dir="ltr">
@@ -21,7 +22,7 @@ import { useLocation } from "react-router";
         <Home/>
         <Dropdown/>
       </ul>
-      <SearchBar query={query} search={search}/>
+      <SearchBar />
     </div>) : null}
   </div>
 </nav>
